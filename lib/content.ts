@@ -254,7 +254,7 @@ export const englishContent: PortfolioContent = {
         role: "Tech Lead",
         note: "Previously Product Engineering Intern, Spring 2026.",
         bullets: [
-          "Lead a three-person team on the Founder Operating System, owning architecture, contracts, code review, and integration.",
+          "Lead a three-person team on the Founder Operating System, owning architecture, interface contracts, and integration of teammates' work.",
           `Built Founder Weekly Review, with its materiality layer pending merge. ${vantageStatus.en}`,
           "Earlier shipped batch document upload, Vercel Blob storage, and provider-aware LLM routing for OpenAI and Ollama.",
         ],
@@ -365,7 +365,7 @@ export const englishContent: PortfolioContent = {
       kicker: "Tech Lead · Founder Operating System",
       title: "From company documents to decisions a founder can check.",
       description:
-        "I lead a three-person team on the Founder Operating System, owning architecture, contracts, code review, and integration. LaunchStack is open source, with 890+ GitHub stars.",
+        "I lead a three-person team on the Founder Operating System, owning architecture, interface contracts, and integration of teammates' work. LaunchStack is open source, with 890+ GitHub stars.",
       highlights: [
         {
           eyebrow: "Built · core pipeline merged",
@@ -596,7 +596,7 @@ export const chineseContent: PortfolioContent = {
         role: "Tech Lead",
         note: "此前任 Product Engineering Intern（2026 年春季）。",
         bullets: [
-          "带领三人团队负责 Founder Operating System，主导架构、接口契约、代码审查与集成。",
+          "带领三人团队负责 Founder Operating System，主导架构、接口契约和队友工作成果的集成。",
           `构建了 Founder Weekly Review，materiality 层等待合并。${vantageStatus.zh}`,
           "早期交付了批量文档上传、Vercel Blob 存储，以及面向 OpenAI 和 Ollama 的 LLM 路由。",
         ],
@@ -689,7 +689,7 @@ export const chineseContent: PortfolioContent = {
       kicker: "Tech Lead · Founder Operating System",
       title: "从公司文档，到创始人能核对的决策。",
       description:
-        "我带领三人团队负责 Founder Operating System，主导架构、接口契约、代码审查与集成。LaunchStack 是开源项目，GitHub 上有 890+ star。",
+        "我带领三人团队负责 Founder Operating System，主导架构、接口契约和队友工作成果的集成。LaunchStack 是开源项目，GitHub 上有 890+ star。",
       highlights: [
         {
           eyebrow: "已构建 · 核心流水线已合并",
