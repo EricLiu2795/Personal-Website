@@ -36,7 +36,6 @@ export type ProjectArchitecture = {
   vantage: { title: string; status: string; steps: string[] };
   maturity: string;
 };
-export type ActionMetric = { value: string; label: string; detail: string };
 export type SkillItem = { label: string; value: string };
 
 export type PortfolioContent = {
@@ -102,23 +101,10 @@ export type PortfolioContent = {
     demoImageCaption: string;
     architecture: ProjectArchitecture;
     action: {
-      kicker: string;
       title: string;
-      date: string;
       description: string;
       tags: string[];
       repo: string;
-      detailsLabel: string;
-      sideLabel: string;
-      sideText: string;
-      boundaryLabel: string;
-      boundaryText: string;
-      steps: Array<{ number: string; title: string; detail: string }>;
-      ownershipLabel: string;
-      ownership: string;
-      evidenceLabel: string;
-      evidence: string;
-      metrics: ActionMetric[];
     };
     launchstack: WorkProject;
     aftershock: WorkProject;
@@ -173,6 +159,16 @@ const sharedLinks = {
   email: "mailto:jliu384@jh.edu",
 };
 
+const vantageStatus = {
+  en: "Designed Vantage's role-aware decision-support pipeline and coordinated frontend and retrieval work; built a working demo on a tested integration branch, with merge and authenticated end-to-end validation in progress.",
+  zh: "设计了 Vantage 的角色感知决策支持流水线，协调前端和检索工作，并在经过测试的集成分支上构建了可运行的演示。合并和带身份认证的端到端验证正在进行。",
+};
+
+const genesisRole = {
+  en: "Undergraduate Researcher, Johns Hopkins University (Prof. Ziyang Li) — DOE Genesis Mission project",
+  zh: "约翰斯·霍普金斯大学本科研究员（Ziyang Li 教授）— 美国能源部 Genesis Mission 项目",
+};
+
 export const englishContent: PortfolioContent = {
   locale: "en",
   name: "Junkun Liu",
@@ -197,7 +193,7 @@ export const englishContent: PortfolioContent = {
     exploreWork: "Explore My Work",
     headline: "I work on whether software and AI can be trusted.",
     description:
-      "CS and Applied Math student at Johns Hopkins. I investigated why browser agents fail at StepFun, traced untrusted input to code-execution sinks for an ICSE paper, and now build evidence pipelines at LaunchStack and benchmarks for AI-written scientific code.",
+      "CS and Applied Math student at Johns Hopkins. I investigated why browser agents fail at StepFun, traced untrusted input to code-execution sinks for an ICSE paper, and now build evidence pipelines at LaunchStack. At Johns Hopkins, I work with Prof. Ziyang Li on a DOE Genesis Mission project building benchmarks for AI-written scientific code.",
     degree: "Computer Science + Applied Mathematics & Statistics",
     university: "Johns Hopkins University",
     meta: "Expected May 2028 · Baltimore, MD",
@@ -218,7 +214,7 @@ export const englishContent: PortfolioContent = {
           steps: ["Document change", "Frozen evidence", "Cited claim"],
         },
         {
-          project: "Genesis Mission",
+          project: "DOE Genesis Mission",
           steps: ["Agent-written code", "Reference check", "Pass or fail"],
         },
       ],
@@ -238,7 +234,7 @@ export const englishContent: PortfolioContent = {
     },
     {
       label: "Research",
-      value: "Genesis Mission · Undergraduate Researcher",
+      value: genesisRole.en,
       id: "research",
     },
     {
@@ -259,7 +255,7 @@ export const englishContent: PortfolioContent = {
         note: "Previously Product Engineering Intern, Spring 2026.",
         bullets: [
           "Lead a three-person team on the Founder Operating System, owning architecture, contracts, code review, and integration.",
-          "Built Founder Weekly Review and designed Vantage's role-aware decision-support pipeline. The materiality layer and Vantage integration PRs are still open.",
+          `Built Founder Weekly Review, with its materiality layer pending merge. ${vantageStatus.en}`,
           "Earlier shipped batch document upload, Vercel Blob storage, and provider-aware LLM routing for OpenAI and Ollama.",
         ],
         dates: "Jun 2026 — present",
@@ -286,7 +282,7 @@ export const englishContent: PortfolioContent = {
     navigationLabel: "Selected project shortcuts",
     technicalDesignLabel: "Technical design & trade-offs",
     technicalDesignDescription:
-      "Founder Weekly Review's core pipeline is merged, and its materiality layer is pending merge. Vantage runs on a tested integration branch, with authenticated end-to-end validation still in progress.",
+      "Founder Weekly Review's core pipeline is merged, and its materiality layer is pending merge.",
     decisions: {
       label: "Decisions I would defend, and where they break",
       whyLabel: "Why",
@@ -327,7 +323,7 @@ export const englishContent: PortfolioContent = {
     demoImageCaption: "Prototype demo · Caraballeda rescue operations",
     architecture: {
       description:
-        "Founder Weekly Review turns document versions, customer feedback and founder context into cited weekly reports. Vantage adds role and company context, evidence retrieval, human review and tracked commitments.",
+        `Founder Weekly Review turns document versions, customer feedback and founder context into cited weekly reports. Vantage's design includes role and company context, evidence retrieval, human review and tracked commitments. ${vantageStatus.en}`,
       inputs: ["Document versions", "Customer feedback", "Founder context"],
       weekly: {
         title: "Founder Weekly Review",
@@ -340,62 +336,29 @@ export const englishContent: PortfolioContent = {
       },
       vantage: {
         title: "Vantage",
-        status: "Integration branch & demo",
+        status: "Tested integration branch",
         steps: [
           "Role & company context",
           "Evidence retrieval",
           "Human review & commitments",
         ],
       },
-      maturity:
-        "Vantage: tested modules and a portable demo; authenticated end-to-end validation in progress",
+      maturity: vantageStatus.en,
     },
     action: {
-      kicker: "Independent AI Systems Project · Jun 2026 — Present",
       title: "Personal Action Agent",
-      date: "Jun 2026 — Present",
       description:
-        "A reliability-first agent harness that converts bidirectional Gmail communication evidence into durable operational Actions.",
-      tags: ["Gmail", "agent harness", "SQLite", "RAG", "evaluation"],
+        "Building an AI system that turns communication evidence, starting with email, into persistent and actionable state rather than one-off summaries.",
+      tags: [
+        "Python",
+        "TypeScript",
+        "React",
+        "SQLite",
+        "LLM APIs",
+        "structured generation",
+        "evaluation pipelines",
+      ],
       repo: "View repository",
-      detailsLabel: "Architecture & evaluation details",
-      sideLabel: "Reliability & evaluation",
-      sideText:
-        "275 regression tests and human-reviewed Gmail evaluation. Deterministic code owns identity, lifecycle transitions, idempotency, persistence authorization, and evidence completeness.",
-      boundaryLabel: "Reliability boundary",
-      boundaryText:
-        "The LLM interprets semantics, but deterministic code owns state.",
-      steps: [
-        { number: "01", title: "Normalize", detail: "provider-neutral email" },
-        { number: "02", title: "Interpret", detail: "typed LLM outputs" },
-        { number: "03", title: "Gate", detail: "policy + evidence" },
-        { number: "04", title: "Persist", detail: "Action + provenance" },
-      ],
-      ownershipLabel: "Deterministic ownership",
-      ownership:
-        "Identity, durable Action lifecycle transitions, idempotency, evidence completeness, persistence authorization.",
-      evidenceLabel: "Evidence layer",
-      evidence:
-        "Selective conversation hydration, prompt / semantic contracts, SQLite persistence, append-only ActionEvent provenance.",
-      metrics: [
-        {
-          value: "275",
-          label: "Regression tests",
-          detail:
-            "Systematic agent-evaluation harness with structured-output conformance checks.",
-        },
-        {
-          value: "Human-reviewed",
-          label: "Gmail gold data",
-          detail: "Evaluation grounded in reviewed communication evidence.",
-        },
-        {
-          value: "Prompt / semantic",
-          label: "Error analysis",
-          detail:
-            "Used results to redesign ownership semantics and extend retrieval over persistent evidence.",
-        },
-      ],
     },
     launchstack: {
       name: "LaunchStack",
@@ -413,14 +376,13 @@ export const englishContent: PortfolioContent = {
         {
           eyebrow: "Designed · integration branch",
           label: "Vantage",
-          text: "A role-aware decision-support pipeline from company context and evidence retrieval through human review to tracked commitments. I designed it and coordinated the frontend and retrieval work.",
-          detail: "Tested integration branch · Portable demo",
+          text: vantageStatus.en,
+          detail: "The design spans company context and evidence retrieval through human review to tracked commitments.",
         },
       ],
       tags: ["Architecture", "PostgreSQL", "Inngest", "Idempotency", "Code review"],
       sideLabel: "Design & implementation",
-      sideText:
-        "Vantage's integration PRs are open, and authenticated end-to-end validation is in progress.",
+      sideText: vantageStatus.en,
       links: [
         {
           label: "View on GitHub",
@@ -474,9 +436,8 @@ export const englishContent: PortfolioContent = {
       {
         id: "genesis-mission",
         title: "Genesis Mission",
-        role: "Undergraduate Researcher · Prof. Ziyang Li",
-        context:
-          "DOE-backed research on benchmarks for AI-generated scientific code.",
+        role: genesisRole.en,
+        context: "Research on benchmarks for AI-generated scientific code.",
         dates: "Sep 2026 — present",
         links: [
           {
@@ -582,7 +543,7 @@ export const chineseContent: PortfolioContent = {
     exploreWork: "探索我的项目",
     headline: "我关心软件和 AI 的结果到底能不能信。",
     description:
-      "约翰斯·霍普金斯大学计算机与应用数学本科生。我在 StepFun 排查过浏览器 Agent 为什么失败，为一篇 ICSE 论文追踪过不可信输入如何到达代码执行点，现在在 LaunchStack 做证据流水线，也在为 AI 写的科学代码做 benchmark。",
+      "约翰斯·霍普金斯大学计算机与应用数学本科生。我在 StepFun 排查过浏览器 Agent 为什么失败，为一篇 ICSE 论文追踪过不可信输入如何到达代码执行点，现在在 LaunchStack 做证据流水线。我也在约翰斯·霍普金斯大学与 Ziyang Li 教授合作，在美国能源部 Genesis Mission 项目中为 AI 写的科学代码做 benchmark。",
     degree: "计算机科学 + 应用数学与统计学",
     university: "约翰斯·霍普金斯大学",
     meta: "预计 2028 年 5 月毕业 · Baltimore, MD",
@@ -603,7 +564,7 @@ export const chineseContent: PortfolioContent = {
           steps: ["文档变化", "冻结证据", "带引用的结论"],
         },
         {
-          project: "Genesis Mission",
+          project: "美国能源部 Genesis Mission",
           steps: ["Agent 写的代码", "参考结果校验", "通过或失败"],
         },
       ],
@@ -617,7 +578,7 @@ export const chineseContent: PortfolioContent = {
       id: "launchstack-experience",
     },
     { label: "论文", value: "Mystra · ICSE 2027 已接收", id: "taint-analysis" },
-    { label: "研究", value: "Genesis Mission · 本科研究员", id: "research" },
+    { label: "研究", value: genesisRole.zh, id: "research" },
     {
       label: "获奖",
       value: "Aftershock · Bloomberg 赛道第一（共 27 队）",
@@ -636,7 +597,7 @@ export const chineseContent: PortfolioContent = {
         note: "此前任 Product Engineering Intern（2026 年春季）。",
         bullets: [
           "带领三人团队负责 Founder Operating System，主导架构、接口契约、代码审查与集成。",
-          "构建 Founder Weekly Review，并设计 Vantage 的角色感知决策支持流水线。Materiality 层和 Vantage 集成 PR 仍未合并。",
+          `构建了 Founder Weekly Review，materiality 层等待合并。${vantageStatus.zh}`,
           "早期交付了批量文档上传、Vercel Blob 存储，以及面向 OpenAI 和 Ollama 的 LLM 路由。",
         ],
         dates: "2026 年 6 月 — 至今",
@@ -663,7 +624,7 @@ export const chineseContent: PortfolioContent = {
     navigationLabel: "精选项目快捷导航",
     technicalDesignLabel: "技术设计与取舍",
     technicalDesignDescription:
-      "Founder Weekly Review 的核心流水线已合并，materiality 层等待合并。Vantage 目前是经过测试的集成分支，带身份认证的端到端验证仍在进行。",
+      "Founder Weekly Review 的核心流水线已合并，materiality 层等待合并。",
     decisions: {
       label: "我愿意辩护的决定，以及它们的边界",
       whyLabel: "为什么",
@@ -702,7 +663,7 @@ export const chineseContent: PortfolioContent = {
     demoImageCaption: "原型演示 · Caraballeda 救援行动",
     architecture: {
       description:
-        "Founder Weekly Review 将文档版本、客户反馈与创始人上下文转为带引用的每周报告。Vantage 在此基础上加入角色与公司上下文、证据检索、人工审阅和承诺追踪。",
+        `Founder Weekly Review 将文档版本、客户反馈与创始人上下文转为带引用的每周报告。Vantage 的设计涵盖角色与公司上下文、证据检索、人工审阅和承诺追踪。${vantageStatus.zh}`,
       inputs: ["文档版本", "客户反馈", "创始人上下文"],
       weekly: {
         title: "Founder Weekly Review",
@@ -711,54 +672,17 @@ export const chineseContent: PortfolioContent = {
       },
       vantage: {
         title: "Vantage",
-        status: "集成分支与演示",
+        status: "经过测试的集成分支",
         steps: ["角色与公司上下文", "证据检索", "人工审阅与承诺追踪"],
       },
-      maturity: "Vantage：已有经过测试的模块和便携演示，带身份认证的端到端验证仍在进行",
+      maturity: vantageStatus.zh,
     },
     action: {
-      kicker: "独立 AI 系统项目 · 2026 年 6 月 — 至今",
       title: "Personal Action Agent",
-      date: "2026 年 6 月 — 至今",
       description:
-        "一个以可靠性为核心的 Agent Harness，将收发 Gmail 邮件中的通信证据转化为可持久化的行动记录（Actions）。",
-      tags: ["Gmail", "Agent Harness", "SQLite", "RAG", "评测"],
+        "正在构建一个 AI 系统，从电子邮件入手，将通信证据转化为可持久保存、可据以采取行动的状态，而非仅生成一次性摘要。",
+      tags: ["Python", "TypeScript", "React", "SQLite", "LLM API", "结构化生成", "评测流水线"],
       repo: "查看代码仓库",
-      detailsLabel: "架构与评测细节",
-      sideLabel: "可靠性与评测",
-      sideText:
-        "275 项回归测试，以及人工审阅的 Gmail 评测数据。由确定性代码管理记录身份、生命周期转换、幂等性、持久化授权与证据完整性。",
-      boundaryLabel: "可靠性边界",
-      boundaryText: "LLM 负责理解语义，确定性代码负责管理状态。",
-      steps: [
-        { number: "01", title: "标准化", detail: "与邮件服务商无关的格式" },
-        { number: "02", title: "解释", detail: "有类型约束的 LLM 输出" },
-        { number: "03", title: "校验", detail: "策略规则与证据完整性" },
-        { number: "04", title: "持久化", detail: "行动记录与来源追踪" },
-      ],
-      ownershipLabel: "确定性代码负责",
-      ownership:
-        "记录身份、Action 生命周期转换、幂等性、证据完整性与持久化授权。",
-      evidenceLabel: "证据层",
-      evidence:
-        "按需补全邮件会话、提示词与语义契约、SQLite 持久化，以及只追加写入的 ActionEvent 来源记录。",
-      metrics: [
-        {
-          value: "275",
-          label: "回归测试",
-          detail: "系统化 Agent 评测框架，检查结构化输出是否符合约定。",
-        },
-        {
-          value: "人工审阅",
-          label: "Gmail 标注数据",
-          detail: "以人工审阅的真实通信证据作为评测依据。",
-        },
-        {
-          value: "提示词 / 语义",
-          label: "错误分析",
-          detail: "据此重构所有权语义，并扩展对持久化证据的检索。",
-        },
-      ],
     },
     launchstack: {
       name: "LaunchStack",
@@ -776,14 +700,13 @@ export const chineseContent: PortfolioContent = {
         {
           eyebrow: "已设计 · 集成分支",
           label: "Vantage",
-          text: "角色感知的决策支持流水线，从公司上下文和证据检索，到人工审阅和承诺追踪。我负责设计，并协调前端与检索工作。",
-          detail: "经过测试的集成分支 · 便携演示",
+          text: vantageStatus.zh,
+          detail: "设计涵盖公司上下文、证据检索、人工审阅和承诺追踪。",
         },
       ],
       tags: ["架构设计", "PostgreSQL", "Inngest", "幂等性", "代码审查"],
       sideLabel: "设计与实施",
-      sideText:
-        "Vantage 的集成 PR 尚未合并，带身份认证的端到端验证仍在进行。",
+      sideText: vantageStatus.zh,
       links: [
         {
           label: "在 GitHub 查看代码",
@@ -836,8 +759,8 @@ export const chineseContent: PortfolioContent = {
       {
         id: "genesis-mission",
         title: "Genesis Mission",
-        role: "本科研究员 · Prof. Ziyang Li",
-        context: "美国能源部支持的研究，为 AI 生成的科学代码构建 benchmark。",
+        role: genesisRole.zh,
+        context: "研究如何为 AI 生成的科学代码构建 benchmark。",
         dates: "2026 年 9 月 — 至今",
         links: [
           {

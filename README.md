@@ -40,7 +40,7 @@ Serve that output mounted at `/Personal-Website/`. `next.config.mjs` derives `ba
 - LaunchStack distinguishes the merged Founder Weekly Review pipeline from pending materiality work and Vantage's integration branch. Its Technical design section opens by default and lists key decisions with their limits. Aftershock has a dedicated dashboard-and-award presentation; Personal Action Agent remains a secondary disclosure.
 - Mystra lists ICSE 2027 acceptance, second authorship and the personal contribution. Genesis describes frozen benchmarks for AI-generated scientific code, without unpublished results.
 - Metadata includes localized titles/descriptions, canonical URLs, language alternates and OpenGraph. No web fonts, remote artwork, Figma runtime, WebGL or animation framework are required.
-- The existing resume URL `/Junkun-Liu-Resume.pdf` is preserved. The October 28 local source was visually checked as one page and copied byte-for-byte; see the review record for provenance.
+- Both languages link to the resume at `/Junkun-Liu-Resume.pdf`.
 
 See [the V2 review record](docs/website-v2-review.md) for evidence, screenshots and limitations. Screenshot/QA artifacts are local under `artifacts/website-refresh/` and excluded from Git.
 

@@ -197,7 +197,6 @@ function SecondaryProject({ action }: { action: WorkContent["action"] }) {
     <details id="action-agent" className="secondary-project">
       <summary>
         <span>
-          <span className="eyebrow">{action.kicker}</span>
           <strong>{action.title}</strong>
         </span>
         <span className="disclosure-plus" aria-hidden="true">
@@ -206,17 +205,6 @@ function SecondaryProject({ action }: { action: WorkContent["action"] }) {
       </summary>
       <div className="secondary-project-content">
         <p>{action.description}</p>
-        <p className="secondary-boundary">{action.boundaryText}</p>
-        <div className="secondary-columns">
-          <div>
-            <h3>{action.ownershipLabel}</h3>
-            <p>{action.ownership}</p>
-          </div>
-          <div>
-            <h3>{action.evidenceLabel}</h3>
-            <p>{action.evidence}</p>
-          </div>
-        </div>
         <div className="tags">
           {action.tags.map((tag) => (
             <span className="tag" key={tag}>
