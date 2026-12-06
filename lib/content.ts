@@ -467,7 +467,7 @@ export const englishContent: PortfolioContent = {
         eyebrow: "Head PILOT Leader · Honors Discrete Mathematics",
         description:
           "Promoted after one year as a PILOT Leader. Oversee the Honors Discrete Mathematics group and lead weekly problem-solving sessions for 10–15 students on proofs, logic, induction, set theory, and combinatorics.",
-        dates: "Aug 2026 – Present\nPreviously Aug 2025 – May 2026",
+        dates: "Jul 2026 – Present\nPreviously Jul 2025 – Jun 2026",
       },
       {
         title: "Mathematical Foundations of Computer Science",
@@ -790,7 +790,7 @@ export const chineseContent: PortfolioContent = {
         eyebrow: "Head PILOT Leader · Honors Discrete Mathematics",
         description:
           "在担任 PILOT Leader 一年后晋升为 Head PILOT Leader。负责 Honors Discrete Mathematics 小组，并为 10–15 名学生每周带领证明、逻辑、归纳、集合论与组合数学问题讨论。",
-        dates: "2026 年 8 月 — 至今\n此前：2025 年 8 月 — 2026 年 5 月",
+        dates: "2026 年 7 月 — 至今\n此前：2025 年 7 月 — 2026 年 6 月",
       },
       {
         title: "Mathematical Foundations of Computer Science",
