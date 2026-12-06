@@ -380,7 +380,7 @@ export const englishContent: PortfolioContent = {
           detail: "The design spans company context and evidence retrieval through human review to tracked commitments.",
         },
       ],
-      tags: ["Architecture", "PostgreSQL", "Inngest", "Idempotency", "Code review"],
+      tags: ["Architecture", "PostgreSQL", "Inngest", "Idempotency"],
       sideLabel: "Design & implementation",
       sideText: vantageStatus.en,
       links: [
@@ -467,7 +467,7 @@ export const englishContent: PortfolioContent = {
         eyebrow: "Head PILOT Leader · Honors Discrete Mathematics",
         description:
           "Promoted after one year as a PILOT Leader. Oversee the Honors Discrete Mathematics group and lead weekly problem-solving sessions for 10–15 students on proofs, logic, induction, set theory, and combinatorics.",
-        dates: "Jul 2026 — present\nPreviously Jul 2025 — Jun 2026",
+        dates: "Aug 2026 – Present\nPreviously Aug 2025 – May 2026",
       },
       {
         title: "Mathematical Foundations of Computer Science",
@@ -596,7 +596,7 @@ export const chineseContent: PortfolioContent = {
         role: "Tech Lead",
         note: "此前任 Product Engineering Intern（2026 年春季）。",
         bullets: [
-          "带领三人团队负责 Founder Operating System，主导架构、接口契约和队友工作成果的集成。",
+          "带领三人团队负责 Founder Operating System，负责架构、接口契约，以及整合队友的代码。",
           `构建了 Founder Weekly Review，materiality 层等待合并。${vantageStatus.zh}`,
           "早期交付了批量文档上传、Vercel Blob 存储，以及面向 OpenAI 和 Ollama 的 LLM 路由。",
         ],
@@ -689,7 +689,7 @@ export const chineseContent: PortfolioContent = {
       kicker: "Tech Lead · Founder Operating System",
       title: "从公司文档，到创始人能核对的决策。",
       description:
-        "我带领三人团队负责 Founder Operating System，主导架构、接口契约和队友工作成果的集成。LaunchStack 是开源项目，GitHub 上有 890+ star。",
+        "我带领三人团队负责 Founder Operating System，负责架构、接口契约，以及整合队友的代码。LaunchStack 是开源项目，GitHub 上有 890+ star。",
       highlights: [
         {
           eyebrow: "已构建 · 核心流水线已合并",
@@ -704,7 +704,7 @@ export const chineseContent: PortfolioContent = {
           detail: "设计涵盖公司上下文、证据检索、人工审阅和承诺追踪。",
         },
       ],
-      tags: ["架构设计", "PostgreSQL", "Inngest", "幂等性", "代码审查"],
+      tags: ["架构设计", "PostgreSQL", "Inngest", "幂等性"],
       sideLabel: "设计与实施",
       sideText: vantageStatus.zh,
       links: [
@@ -790,7 +790,7 @@ export const chineseContent: PortfolioContent = {
         eyebrow: "Head PILOT Leader · Honors Discrete Mathematics",
         description:
           "在担任 PILOT Leader 一年后晋升为 Head PILOT Leader。负责 Honors Discrete Mathematics 小组，并为 10–15 名学生每周带领证明、逻辑、归纳、集合论与组合数学问题讨论。",
-        dates: "2026 年 7 月 — 至今\n此前：2025 年 7 月 — 2026 年 6 月",
+        dates: "2026 年 8 月 — 至今\n此前：2025 年 8 月 — 2026 年 5 月",
       },
       {
         title: "Mathematical Foundations of Computer Science",
